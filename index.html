@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎉 Happy Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 10px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .birthday-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 480px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            .birthday-container {
+                padding: 30px;
+                max-width: 500px;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        .age-display {
+            font-size: 1.2em;
+            color: #fff;
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .cake-button {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 8px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: calc(50% - 10px);
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 480px) {
+            .cake-button {
+                width: auto;
+                padding: 15px 25px;
+                font-size: 1.1em;
+            }
+        }
+
+        .cake-button:hover,
+        .cake-button:active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cake-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(2);
+            }
+        }
+
+        .birthday-message {
+            color: white;
+            font-size: 1em;
+            margin: 15px 0;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (min-width: 480px) {
+            .birthday-message {
+                font-size: 1.1em;
+            }
+        }
+
+        .candles {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .candle {
+            width: 6px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff6b6b, #feca57);
+            border-radius: 3px;
+            position: relative;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @media (min-width: 480px) {
+            .candle {
+                width: 8px;
+                height: 35px;
+            }
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 6px;
+            background: radial-gradient(circle, #ff6b35, #f7931e);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flame 1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: rotate(-1deg); }
+            100% { transform: rotate(1deg); }
+        }
+
+        @keyframes flame {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .wish-counter {
+            color: white;
+            font-size: 1em;
+            margin-top: 12px;
+            opacity: 0.8;
+        }
+
+        .audio-status {
+            color: white;
+            font-size: 0.9em;
+            margin-top: 8px;
+            opacity: 0.7;
+        }
+
+        .photo-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .photo-modal img {
+            max-width: 100%;
+            max-height: 70%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-modal video {
+            max-width: 100%;
+            max-height: 70%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .photo-modal .close-btn {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .error-message {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            margin: 20px;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        /* iOS Safari fixes */
+        .cake-button {
+            -webkit-appearance: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Prevent zoom on input focus */
+        input, select, textarea {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    
+    <div class="birthday-container">
+        <h1>🎉 HAPPY BIRTHDAY MICHAEL! 🎉</h1>
+        
+        <div class="candles" id="candles"></div>
+        
+        <div class="age-display" id="ageDisplay">
+            Another year of awesomeness! 🌟
+        </div>
+        
+        <div class="birthday-message">
+            <p>Today I celebrate YOU! 🎈</p>
+            <p>May this new year bring you joy, adventure, and all your wishes! 🍰</p>
+            <p>You're not getting older, you're getting better! Get a woman this year ✨</p>
+        </div>
+        
+        <div class="button-grid">
+            <button class="cake-button" onclick="makeWish()">🎂 Make a Wish!</button>
+            <button class="cake-button" onclick="launchFireworks()">🎆 Celebrate!</button>
+            <button class="cake-button" onclick="showVideo()">📹 View Video!</button>
+        </div>
+        
+        <div class="wish-counter" id="wishCounter">
+            Wishes made: 0 ✨
+        </div>
+        
+   
+
+    <script>
+        let wishCount = 0;
+        let birthdayAudio = null;
+        let audioLoaded = false;
+        let audioContext = null;
+        let userInteracted = false;
+
+        // Initialize audio with iOS compatibility
+        function initializeAudio() {
+            try {
+                birthdayAudio = new Audio();
+                birthdayAudio.src = 'Mygay.mp3';
+                birthdayAudio.preload = 'metadata';
+                birthdayAudio.loop = false;
+                
+                // Set up audio event listeners
+                birthdayAudio.addEventListener('canplaythrough', function() {
+                    audioLoaded = true;
+                    if (userInteracted) {
+                        document.getElementById('audioStatus').innerHTML = 'Audio ready! 🎶';
+                        document.getElementById('songButton').disabled = false;
+                    }
+                });
+                
+            
+               
+                
+            } catch (error) {
+                console.log('Error initializing audio:', error);
+                document.getElementById('audioStatus').innerHTML = 'Error loading audio ❌';
+            }
+        }
+
+        // Enable audio context for iOS
+        function enableAudioContext() {
+            if (!userInteracted) {
+                userInteracted = true;
+                
+                // Try to create and resume audio context for iOS
+                try {
+                    if (typeof(AudioContext) !== "undefined") {
+                        audioContext = new AudioContext();
+                    } else if (typeof(webkitAudioContext) !== "undefined") {
+                        audioContext = new webkitAudioContext();
+                    }
+                    
+                    if (audioContext && audioContext.state === 'suspended') {
+                        audioContext.resume();
+                    }
+                } catch (e) {
+                    console.log('AudioContext not available');
+                }
+                
+                // Load the audio after user interaction
+                if (birthdayAudio && audioLoaded) {
+                    document.getElementById('audioStatus').innerHTML = 'Audio ready! 🎶';
+                    document.getElementById('songButton').disabled = false;
+                } else {
+                    document.getElementById('audioStatus').innerHTML = 'Loading audio... 🎶';
+                }
+            }
+        }
+
+        // Show photo function
+        function showPhoto() {
+            enableAudioContext();
+            
+            var modal = document.createElement('div');
+            modal.className = 'photo-modal';
+            
+            var img = document.createElement('img');
+            img.src = 'yinka_photo.jpg';
+            img.alt = 'Yinka Birthday Photo';
+            
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'close-btn';
+            closeBtn.innerHTML = 'Close';
+            closeBtn.onclick = function() {
+                document.body.removeChild(modal);
+            };
+            
+            img.onerror = function() {
+                var errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.innerHTML = '<h2>📸 Photo Not Found</h2><p>Make sure "yinka_photo.jpg" is in the same folder as this HTML file!</p>';
+                modal.appendChild(errorDiv);
+                modal.appendChild(closeBtn);
+            };
+            
+            img.onload = function() {
+                modal.appendChild(img);
+                modal.appendChild(closeBtn);
+            };
+            
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            };
+            
+            document.body.appendChild(modal);
+        }
+
+        // Show video function
+        function showVideo() {
+            enableAudioContext();
+
+            var modal = document.createElement('div');
+            modal.className = 'photo-modal';
+
+            var video = document.createElement('video');
+            video.src = 'WISH.mp4'; // Changed from yinka_video.mp4 to WISH.mp4
+            video.controls = true;
+            video.autoplay = true;
+            video.style.maxWidth = '100%';
+            video.style.maxHeight = '70%';
+            video.style.borderRadius = '15px';
+            video.style.boxShadow = '0 10px 30px rgba(255, 255, 255, 0.3)';
+
+            var closeBtn = document.createElement('button');
+            closeBtn.className = 'close-btn';
+            closeBtn.innerHTML = 'Close';
+            closeBtn.onclick = function() {
+                document.body.removeChild(modal);
+                video.pause();
+                video.currentTime = 0;
+            };
+
+            video.onerror = function() {
+                var errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.innerHTML = '<h2>📹 Video Not Found</h2><p>Make sure "WISH.mp4" is in the same folder as this HTML file!</p>';
+                modal.appendChild(errorDiv);
+                modal.appendChild(closeBtn);
+            };
+
+            video.onloadeddata = function() {
+                modal.appendChild(video);
+                modal.appendChild(closeBtn);
+            };
+
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                    video.pause();
+                    video.currentTime = 0;
+                }
+            };
+
+            document.body.appendChild(modal);
+        }
+
+        // Generate candles
+        function generateCandles() {
+            var candleContainer = document.getElementById('candles');
+            var numCandles = 24; // Always 24 candles
+
+            for (var i = 0; i < numCandles; i++) {
+                var candle = document.createElement('div');
+                candle.className = 'candle';
+                candle.style.animationDelay = (i * 0.1) + 's';
+                candleContainer.appendChild(candle);
+            }
+
+            document.getElementById('ageDisplay').innerHTML = '🎂 ' + numCandles + ' Candles! 🎂';
+        }
+
+        // Create fireworks effect
+        function launchFireworks() {
+            enableAudioContext();
+
+            var fireworksContainer = document.getElementById('fireworks');
+            var colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff9ff3', '#54a0ff'];
+
+            // Remove any existing fireworks for clarity
+            fireworksContainer.innerHTML = '';
+
+            // Create multiple bursts for a more obvious effect
+            for (let burst = 0; burst < 5; burst++) {
+                setTimeout(function() {
+                    for (let i = 0; i < 20; i++) {
+                        var firework = document.createElement('div');
+                        firework.className = 'firework';
+                        // Spread fireworks more evenly across the screen
+                        firework.style.left = (10 + Math.random() * 80) + '%';
+                        firework.style.top = (10 + Math.random() * 60) + '%';
+                        firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        firework.style.boxShadow = '0 0 18px ' + firework.style.backgroundColor;
+                        firework.style.width = '10px';
+                        firework.style.height = '10px';
+
+                        fireworksContainer.appendChild(firework);
+
+                        setTimeout(function() {
+                            if (firework.parentNode) {
+                                firework.parentNode.removeChild(firework);
+                            }
+                        }, 1200);
+                    }
+                }, burst * 250);
+            }
+        }
+
+        // Make a wish function
+        function makeWish() {
+            enableAudioContext();
+            
+            wishCount++;
+            document.getElementById('wishCounter').innerHTML = 'Wishes made: ' + wishCount + ' ✨';
+            
+            var candles = document.querySelectorAll('.candle');
+            for (var i = 0; i < candles.length; i++) {
+                setTimeout(function(index) {
+                    return function() {
+                        if (candles[index]) {
+                            candles[index].style.opacity = '0.3';
+                            candles[index].style.transform = 'scale(0.8)';
+                        }
+                    };
+                }(i), i * 50);
+            }
+            
+            setTimeout(function() {
+                for (var i = 0; i < candles.length; i++) {
+                    if (candles[i]) {
+                        candles[i].style.opacity = '1';
+                        candles[i].style.transform = 'scale(1)';
+                    }
+                }
+            }, 2000);
+            
+            setTimeout(function() {
+                alert('🌟 Your wish has been sent to the birthday universe! 🌟');
+            }, 1500);
+        }
+
+        // Play/pause birthday song with iOS compatibility
+        function playBirthdaySong() {
+            enableAudioContext();
+            
+            if (!birthdayAudio) {
+                alert('🎵 Audio not initialized. Please try again!');
+                return;
+            }
+            
+            try {
+                if (birthdayAudio.paused) {
+                    var playPromise = birthdayAudio.play();
+                    
+                    if (playPromise !== undefined) {
+                        playPromise.then(function() {
+                            // Audio started successfully
+                        }).catch(function(error) {
+                            console.log('Play failed:', error);
+                            alert('🎵 Could not play audio. Make sure Mygay.mp3 is in the same folder and try tapping again!');
+                        });
+                    }
+                } else {
+                    birthdayAudio.pause();
+                }
+            } catch (error) {
+                console.log('Error playing audio:', error);
+                alert('🎵 Error playing audio file!');
+            }
+        }
+
+        // Initialize everything
+        window.addEventListener('load', function() {
+            generateCandles();
+            initializeAudio();
+            
+            // Less frequent fireworks for mobile battery life
+            setInterval(launchFireworks, 15000);
+            
+            setTimeout(function() {
+                alert('🎉 Welcome to your mobile birthday celebration! 🎉\n\nTap any button to enable audio and interact with the page!');
+            }, 1000);
+        });
+
+        // Add touch event listeners for better mobile interaction
+        document.addEventListener('touchstart', enableAudioContext, { once: true });
+        document.addEventListener('click', enableAudioContext, { once: true });
+
+        // Reduced sparkle effects for mobile performance
+        document.addEventListener('touchmove', function(e) {
+            if (Math.random() > 0.95) {
+                var touch = e.touches[0];
+                var sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = touch.clientX + 'px';
+                sparkle.style.top = touch.clientY + 'px';
+                sparkle.style.width = '3px';
+                sparkle.style.height = '3px';
+                sparkle.style.background = '#fff';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.animation = 'explode 0.5s ease-out forwards';
+                sparkle.style.zIndex = '999';
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(function() {
+                    if (sparkle.parentNode) {
+                        sparkle.parentNode.removeChild(sparkle);
+                    }
+                }, 500);
+            }
+        });
+
+        // Prevent iOS zoom on double tap
+        var lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            var now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
